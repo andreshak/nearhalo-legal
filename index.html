@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NearHalo — Política de Privacidad / Privacy Policy</title>
+  <style>
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ── Tokens ── */
+    :root {
+      --brand: #2563eb;
+      --brand-dark: #1d4ed8;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --bg: #ffffff;
+      --surface: #f9fafb;
+      --radius: 8px;
+      --max-w: 760px;
+    }
+
+    /* ── Base ── */
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--brand);
+      color: #fff;
+      padding: 28px 24px 24px;
+      text-align: center;
+    }
+    header h1 {
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    header p {
+      margin-top: 6px;
+      font-size: 0.9rem;
+      opacity: 0.85;
+    }
+
+    /* ── Language switcher ── */
+    .lang-switcher {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      padding: 20px 24px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 20px;
+      border-radius: 9999px;
+      border: 2px solid var(--brand);
+      background: transparent;
+      color: var(--brand);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s, color 0.15s;
+    }
+    .lang-btn:hover,
+    .lang-btn.active {
+      background: var(--brand);
+      color: #fff;
+    }
+
+    /* ── Layout ── */
+    .section {
+      display: none;
+      padding: 40px 24px 80px;
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+    .section.visible { display: block; }
+
+    /* ── Typography ── */
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-top: 48px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+      color: var(--brand-dark);
+      scroll-margin-top: 80px;
+    }
+    h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-top: 28px;
+      margin-bottom: 8px;
+    }
+    p { margin-bottom: 14px; }
+    strong { font-weight: 600; }
+    em { font-style: italic; }
+
+    /* ── Tables ── */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 20px 0;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    thead { background: var(--surface); }
+    th, td {
+      text-align: left;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    tr:last-child td { border-bottom: none; }
+    th { font-weight: 600; color: var(--brand-dark); }
+
+    /* ── Editable placeholders ── */
+    .editable {
+      background: #fef9c3;
+      border-radius: 4px;
+      padding: 1px 4px;
+      font-style: italic;
+      font-size: 0.9em;
+      color: #92400e;
+      border: 1px dashed #fbbf24;
+    }
+
+    /* ── Info box ── */
+    .info-box {
+      background: #eff6ff;
+      border-left: 4px solid var(--brand);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 14px 18px;
+      margin: 20px 0;
+      font-size: 0.92rem;
+      color: #1e40af;
+    }
+
+    /* ── Meta ── */
+    .meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+    .meta strong { color: var(--text); }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding: 32px 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 480px) {
+      header { padding: 22px 16px; }
+      .section { padding: 28px 16px 60px; }
+      h2 { font-size: 1.2rem; margin-top: 36px; }
+      .lang-btn { padding: 7px 14px; font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>NearHalo</h1>
+  <p>Política de Privacidad &nbsp;/&nbsp; Privacy Policy</p>
+</header>
+
+<nav class="lang-switcher" aria-label="Selector de idioma / Language selector">
+  <a href="#es" class="lang-btn active" id="btn-es" onclick="showLang('es', event)">🇪🇸 Español</a>
+  <a href="#en" class="lang-btn" id="btn-en" onclick="showLang('en', event)">🇬🇧 English</a>
+</nav>
+
+<!-- ════════════════════════════════════════
+     ESPAÑOL
+     ════════════════════════════════════════ -->
+<main id="section-es" class="section visible" lang="es">
+
+  <p class="meta">
+    <strong>Versión:</strong> 1.0 &nbsp;·&nbsp;
+    <strong>Vigente desde:</strong> 7 de julio de 2026 &nbsp;·&nbsp;
+    <strong>Idioma:</strong> Español
+  </p>
+
+  <h2 id="es-1">1. Quiénes somos</h2>
+  <p>NearHalo es una aplicación de asistencia familiar operada por <strong>Akal Sadhana</strong>, persona natural con domicilio en Chile.</p>
+  <p>Si tienes preguntas sobre esta política o quieres ejercer tus derechos, escríbenos a: <span class="editable">privacidad@nearhalo.app</span></p>
+  <p>Actuamos como responsables del tratamiento de los datos personales descritos en esta política.</p>
+
+  <h2 id="es-2">2. Qué datos recopilamos y para qué</h2>
+
+  <h3>2.1 Datos del adulto (quien crea la familia)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Dato</th><th>Finalidad</th></tr></thead>
+      <tbody>
+        <tr><td>Nombre y apellido</td><td>Identificación dentro de la app y comunicaciones</td></tr>
+        <tr><td>Dirección de correo electrónico</td><td>Autenticación, recuperación de cuenta y notificaciones del sistema</td></tr>
+        <tr><td>Información del dispositivo (modelo, SO, token de notificación)</td><td>Envío de alertas de asistencia a través de Firebase Cloud Messaging</td></tr>
+        <tr><td>Grabaciones de audio de respuesta</td><td>Enviar respuestas de voz al menor que solicitó ayuda</td></tr>
+        <tr><td>Registro de sesiones de asistencia</td><td>Historial de pedidos atendidos y estadísticas de uso familiar</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>2.2 Datos del menor (quien usa la aplicación en su tablet)</h3>
+  <div class="info-box">
+    Todos los datos del menor son registrados y autorizados por el adulto responsable mediante el flujo de vinculación por código y las pantallas de consentimiento de la aplicación.
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Dato</th><th>Finalidad</th></tr></thead>
+      <tbody>
+        <tr><td>Nombre de pila</td><td>Identificación dentro de la familia en la interfaz del adulto</td></tr>
+        <tr><td>Historial de pedidos de ayuda</td><td>Mostrar al adulto cuándo el menor pidió asistencia y el resultado</td></tr>
+        <tr><td>Grabaciones de audio de las sesiones</td><td>Completar la sesión de ayuda en tiempo real; almacenamiento temporal para descarga diferida si el adulto no estaba disponible</td></tr>
+        <tr><td><em>Futuro</em> — uso de aplicaciones (con consentimiento adicional previo)</td><td>Reportes de uso para el adulto; se activará con consentimiento explícito y estará claramente señalado en la interfaz</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>2.3 Datos que NO recopilamos</h3>
+  <p>No recopilamos ubicación geográfica, datos biométricos, ni datos de menores con fines publicitarios. No vendemos datos. No realizamos seguimiento entre aplicaciones (<em>cross-app tracking</em>).</p>
+
+  <h2 id="es-3">3. Base legal (COPPA / GDPR-K)</h2>
+  <p>Tratamos tus datos con base en: (a) <strong>ejecución del servicio</strong> para los datos del adulto; (b) <strong>consentimiento parental verificable</strong> para los datos del menor, registrado en la base de datos con marca de tiempo y versión del texto aceptado; (c) <strong>interés legítimo</strong> para registros mínimos de seguridad técnica.</p>
+  <p>Ningún menor puede vincular su dispositivo sin la acción previa del adulto responsable, garantizando el consentimiento parental exigido por COPPA (EE. UU.) y GDPR-K (UE).</p>
+
+  <h2 id="es-4">4. Proveedores (subprocesadores)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Proveedor</th><th>Función</th><th>Ubicación de datos</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Supabase</strong></td><td>Base de datos, autenticación y almacenamiento de audios</td><td>Brasil (São Paulo)</td></tr>
+        <tr><td><strong>Firebase / Google FCM</strong></td><td>Notificaciones push al adulto</td><td>Google (global)</td></tr>
+        <tr><td><em>RevenueCat (futuro)</em></td><td>Gestión de suscripciones y pagos</td><td>EE. UU. (política se actualizará antes de activarlo)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="es-5">5. Transferencia internacional de datos</h2>
+  <p>Supabase almacena datos en São Paulo, Brasil (bajo la LGPD). Google Firebase opera bajo el Marco de Privacidad de Datos UE-EE. UU. y cláusulas contractuales estándar. Actualizaremos esta política antes de incorporar nuevos proveedores que impliquen transferencias internacionales.</p>
+
+  <h2 id="es-6">6. Retención de datos</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Tipo de dato</th><th>Período de retención</th></tr></thead>
+      <tbody>
+        <tr><td>Cuenta del adulto y configuración de familia</td><td>Mientras la cuenta esté activa</td></tr>
+        <tr><td>Historial de pedidos del menor</td><td>Mientras la cuenta del adulto esté activa</td></tr>
+        <tr><td>Grabaciones de audio de sesiones</td><td><span class="editable">30 días</span> desde la sesión; se eliminan automáticamente</td></tr>
+        <tr><td>Registros técnicos de seguridad</td><td>90 días</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Al eliminar tu cuenta, todos los datos asociados se eliminan de forma permanente dentro de los 30 días siguientes a la solicitud.</p>
+
+  <h2 id="es-7">7. Tus derechos y cómo ejercerlos</h2>
+  <p>Tienes derecho a: <strong>acceso, rectificación, supresión, portabilidad, oposición o limitación</strong> del tratamiento, y <strong>retirada del consentimiento</strong> en cualquier momento.</p>
+  <p>Para ejercerlos, escribe a <span class="editable">privacidad@nearhalo.app</span> indicando tu nombre, correo registrado y la solicitud. Responderemos en 30 días.</p>
+
+  <h2 id="es-8">8. Borrado de datos del menor</h2>
+  <p>Puedes eliminar los datos de un menor de las siguientes formas:</p>
+  <ol style="padding-left: 1.4em; margin-bottom: 14px;">
+    <li style="margin-bottom: 8px;"><strong>Desvincular al menor desde la app</strong> — elimina su perfil, historial y audios de forma inmediata e irreversible.</li>
+    <li style="margin-bottom: 8px;"><strong>Eliminar la familia completa</strong> — elimina todos los miembros y sus datos.</li>
+    <li style="margin-bottom: 8px;"><strong>Eliminar tu cuenta de adulto</strong> — elimina la familia entera y todos los datos asociados.</li>
+    <li style="margin-bottom: 8px;"><strong>Solicitud por correo</strong> — escribe a <span class="editable">privacidad@nearhalo.app</span>; completaremos el borrado en 15 días hábiles.</li>
+  </ol>
+
+  <h2 id="es-9">9. Menores y publicidad</h2>
+  <p>NearHalo <strong>no muestra publicidad de ningún tipo al menor</strong>. No usamos datos del menor para personalización publicitaria ni los compartimos con redes de publicidad.</p>
+  <p>Las futuras recomendaciones patrocinadas —si se implementan— aparecerán únicamente en la interfaz del adulto, claramente identificadas como publicidad, y no estarán basadas en datos del menor.</p>
+
+  <h2 id="es-10">10. Cambios a esta política y contacto</h2>
+  <p>Para cambios sustanciales, notificaremos por correo con al menos 15 días de anticipación. La versión vigente siempre está disponible en: <span class="editable">https://nearhalo.app/privacidad</span></p>
+  <p>
+    <strong>Contacto:</strong> Akal Sadhana ·
+    <span class="editable">privacidad@nearhalo.app</span> · Chile
+  </p>
+  <p style="color: var(--muted); font-size: 0.85rem; margin-top: 32px;">NearHalo — Política de Privacidad v1.0 — 7 de julio de 2026</p>
+
+</main>
+
+<!-- ════════════════════════════════════════
+     ENGLISH
+     ════════════════════════════════════════ -->
+<main id="section-en" class="section" lang="en">
+
+  <p class="meta">
+    <strong>Version:</strong> 1.0 &nbsp;·&nbsp;
+    <strong>Effective:</strong> July 7, 2026 &nbsp;·&nbsp;
+    <strong>Language:</strong> English
+  </p>
+
+  <h2 id="en-1">1. Who we are</h2>
+  <p>NearHalo is a family assistance application operated by <strong>Akal Sadhana</strong>, an individual based in Chile.</p>
+  <p>If you have questions about this policy or wish to exercise your rights, contact us at: <span class="editable">privacy@nearhalo.app</span></p>
+  <p>We act as the controller of the personal data described in this policy.</p>
+
+  <h2 id="en-2">2. What data we collect and why</h2>
+
+  <h3>2.1 Adult data (the person who creates the family)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Data</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>Full name</td><td>Identification within the app and communications</td></tr>
+        <tr><td>Email address</td><td>Authentication, account recovery, and system notifications</td></tr>
+        <tr><td>Device information (model, OS, notification token)</td><td>Delivering assistance alerts via Firebase Cloud Messaging</td></tr>
+        <tr><td>Audio recordings of responses</td><td>Sending voice replies to the child who requested help</td></tr>
+        <tr><td>Session logs</td><td>History of attended requests and family usage statistics</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>2.2 Child data (the person using the application on their tablet)</h3>
+  <div class="info-box">
+    All child data is registered and authorized by the responsible adult through the pairing-code flow and the in-app consent screens.
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Data</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>First name</td><td>Identification within the family in the adult's interface</td></tr>
+        <tr><td>Help-request history</td><td>Showing the adult when the child asked for assistance and the outcome</td></tr>
+        <tr><td>Session audio recordings</td><td>Completing the assistance session in real time; temporary storage for deferred retrieval if the adult was unavailable</td></tr>
+        <tr><td><em>Future</em> — app usage (with additional prior consent)</td><td>Usage reports for the adult; will be activated with explicit consent, clearly indicated in the interface</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>2.3 Data we do NOT collect</h3>
+  <p>We do not collect geographic location, biometric data, or children's data for advertising purposes. We do not sell data. We do not perform cross-app tracking.</p>
+
+  <h2 id="en-3">3. Legal basis (COPPA / GDPR-K)</h2>
+  <p>We process data on the basis of: (a) <strong>contract performance</strong> for adult data; (b) <strong>verifiable parental consent</strong> for children's data, recorded in the database with a timestamp and accepted text version; (c) <strong>legitimate interest</strong> for minimal security logs.</p>
+  <p>No child can link their device without a prior action by the responsible adult, ensuring the parental consent required by COPPA (USA) and GDPR-K (EU).</p>
+
+  <h2 id="en-4">4. Providers (sub-processors)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Provider</th><th>Function</th><th>Data location</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Supabase</strong></td><td>Database, authentication, and audio file storage</td><td>Brazil (São Paulo)</td></tr>
+        <tr><td><strong>Firebase / Google FCM</strong></td><td>Push notifications to the adult</td><td>Google (global)</td></tr>
+        <tr><td><em>RevenueCat (future)</em></td><td>Subscription and payment management</td><td>USA (policy will be updated before activation)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="en-5">5. International data transfers</h2>
+  <p>Supabase stores data in São Paulo, Brazil (under the LGPD). Google Firebase operates under the EU-U.S. Data Privacy Framework and applicable standard contractual clauses. We will update this policy before adding new providers that involve international transfers.</p>
+
+  <h2 id="en-6">6. Data retention</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Data type</th><th>Retention period</th></tr></thead>
+      <tbody>
+        <tr><td>Adult account and family configuration</td><td>While the account is active</td></tr>
+        <tr><td>Child's help-request history</td><td>While the adult's account is active</td></tr>
+        <tr><td>Session audio recordings</td><td><span class="editable">30 days</span> from session date; automatically deleted</td></tr>
+        <tr><td>Security and technical logs</td><td>90 days</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Upon account deletion, all associated data is permanently removed within 30 days of the request.</p>
+
+  <h2 id="en-7">7. Your rights and how to exercise them</h2>
+  <p>You have the right to: <strong>access, rectification, erasure, portability, objection or restriction</strong> of processing, and <strong>withdrawal of consent</strong> at any time.</p>
+  <p>To exercise them, write to <span class="editable">privacy@nearhalo.app</span> with your name, registered email, and specific request. We will respond within 30 days.</p>
+
+  <h2 id="en-8">8. Deletion of child data</h2>
+  <p>You can delete a child's data in the following ways:</p>
+  <ol style="padding-left: 1.4em; margin-bottom: 14px;">
+    <li style="margin-bottom: 8px;"><strong>Unlink the child from the app</strong> — immediately and irreversibly deletes their profile, history, and audio.</li>
+    <li style="margin-bottom: 8px;"><strong>Delete the entire family</strong> — removes all members and their data.</li>
+    <li style="margin-bottom: 8px;"><strong>Delete your adult account</strong> — removes the entire family and all associated data.</li>
+    <li style="margin-bottom: 8px;"><strong>Email request</strong> — write to <span class="editable">privacy@nearhalo.app</span>; we will complete the deletion within 15 business days.</li>
+  </ol>
+
+  <h2 id="en-9">9. Children and advertising</h2>
+  <p>NearHalo <strong>does not display any advertising to the child</strong>. We do not use children's data for advertising personalization, nor share it with advertising networks.</p>
+  <p>Future sponsored recommendations — if implemented — will appear only in the adult's interface, clearly labeled as advertising, and will not be based on children's data.</p>
+
+  <h2 id="en-10">10. Changes to this policy and contact</h2>
+  <p>For material changes, we will notify by email at least 15 days in advance. The current version is always available at: <span class="editable">https://nearhalo.app/privacy</span></p>
+  <p>
+    <strong>Contact:</strong> Akal Sadhana ·
+    <span class="editable">privacy@nearhalo.app</span> · Chile
+  </p>
+  <p style="color: var(--muted); font-size: 0.85rem; margin-top: 32px;">NearHalo — Privacy Policy v1.0 — July 7, 2026</p>
+
+</main>
+
+<footer>
+  <p>NearHalo &copy; 2026 · Akal Sadhana · Chile</p>
+</footer>
+
+<script>
+  function showLang(lang, e) {
+    if (e) e.preventDefault();
+    ['es', 'en'].forEach(function(l) {
+      document.getElementById('section-' + l).classList.toggle('visible', l === lang);
+      document.getElementById('btn-' + l).classList.toggle('active', l === lang);
+    });
+    window.history.replaceState(null, '', '#' + lang);
+  }
+
+  // On load: respect hash
+  (function() {
+    var hash = window.location.hash.replace('#', '');
+    if (hash === 'en') showLang('en');
+  })();
+</script>
+</body>
+</html>
